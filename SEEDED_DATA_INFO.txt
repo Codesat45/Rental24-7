@@ -1,0 +1,56 @@
+========================================
+CAR RENTAL SYSTEM - SEEDED DATA INFO
+========================================
+
+DATABASE STATISTICS:
+-------------------
+✓ Total Agencies: 51 (including 1 original test agency)
+✓ Total Cars: 200 (all with images)
+✓ Total Customers: 1 (test customer)
+
+SAMPLE AGENCY LOGINS:
+--------------------
+All agencies use password: password123
+
+1. premiumcarrentals@agency.com
+2. eliteautohire@agency.com
+3. luxurywheels@agency.com
+4. budgetcarrental@agency.com
+5. expressauto@agency.com
+... (and 45 more)
+
+CUSTOMER LOGIN:
+--------------
+Email: customer@test.com
+Password: password123
+
+CAR FEATURES:
+------------
+- 200 cars distributed across all agencies
+- Each car has a placeholder image
+- Vehicle models include: Toyota, Honda, BMW, Mercedes, Tesla, Ferrari, etc.
+- Seating capacity: 2-8 seats
+- Rent per day: $30-$300
+- All cars are currently available for rent
+
+IMAGE SYSTEM:
+------------
+- Cars use placeholder images from via.placeholder.com
+- Images display the car model name
+- Size: 400x300 pixels
+- Color scheme matches the site theme (blue)
+
+TO VIEW THE SITE:
+----------------
+1. Make sure XAMPP Apache and MySQL are running
+2. Visit: http://localhost:8000
+3. Browse 200 available cars with images
+4. Login as customer to book cars
+5. Login as any agency to manage their cars
+
+NOTES:
+------
+- All cars are marked as available
+- Images are hosted externally (no local storage needed)
+- Agencies can add more cars with custom image URLs
+- The system is fully functional and ready for testing

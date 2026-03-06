@@ -1,0 +1,299 @@
+/* Particle Background Effect */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 15s infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+    }
+}
+
+/* Glowing Card Effect */
+.card-glow {
+    position: relative;
+}
+
+.card-glow::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    border-radius: 20px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    filter: blur(20px);
+}
+
+.card-glow:hover::after {
+    opacity: 0.7;
+    animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+    0% {
+        filter: blur(20px) hue-rotate(0deg);
+    }
+    100% {
+        filter: blur(20px) hue-rotate(360deg);
+    }
+}
+
+/* Typing Effect */
+.typing-effect {
+    overflow: hidden;
+    border-right: 3px solid white;
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: white; }
+}
+
+/* Floating Animation */
+.float {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Shimmer Effect */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Neon Text */
+.neon-text {
+    text-shadow: 
+        0 0 10px #fff,
+        0 0 20px #fff,
+        0 0 30px #667eea,
+        0 0 40px #667eea,
+        0 0 50px #667eea,
+        0 0 60px #667eea,
+        0 0 70px #667eea;
+    animation: neonPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+    from {
+        text-shadow: 
+            0 0 10px #fff,
+            0 0 20px #fff,
+            0 0 30px #667eea,
+            0 0 40px #667eea,
+            0 0 50px #667eea,
+            0 0 60px #667eea,
+            0 0 70px #667eea;
+    }
+    to {
+        text-shadow: 
+            0 0 5px #fff,
+            0 0 10px #fff,
+            0 0 15px #667eea,
+            0 0 20px #667eea,
+            0 0 25px #667eea,
+            0 0 30px #667eea,
+            0 0 35px #667eea;
+    }
+}
+
+/* 3D Card Flip */
+.card-3d {
+    perspective: 1000px;
+}
+
+.card-3d-inner {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card-3d:hover .card-3d-inner {
+    transform: rotateY(5deg) rotateX(5deg);
+}
+
+/* Gradient Border Animation */
+.gradient-border {
+    position: relative;
+    border-radius: 20px;
+}
+
+.gradient-border::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #667eea);
+    border-radius: 20px;
+    z-index: -1;
+    background-size: 400%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Ripple Effect */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Stagger Animation for Cards */
+.stagger-animation {
+    animation: staggerFadeIn 0.6s ease forwards;
+    opacity: 0;
+}
+
+@keyframes staggerFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stagger-animation:nth-child(1) { animation-delay: 0.1s; }
+.stagger-animation:nth-child(2) { animation-delay: 0.2s; }
+.stagger-animation:nth-child(3) { animation-delay: 0.3s; }
+.stagger-animation:nth-child(4) { animation-delay: 0.4s; }
+.stagger-animation:nth-child(5) { animation-delay: 0.5s; }
+.stagger-animation:nth-child(6) { animation-delay: 0.6s; }
+
+
+/* Carousel Enhancements */
+.carousel-item img {
+    transition: transform 0.5s ease;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.carousel-item.active img {
+    animation: carZoomIn 0.6s ease;
+}
+
+@keyframes carZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-control-prev:hover .carousel-control-prev-icon,
+.carousel-control-next:hover .carousel-control-next-icon {
+    background-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+}
+
+.carousel-indicators [data-bs-target] {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px solid white;
+}
+
+.carousel-indicators .active {
+    background-color: white;
+    transform: scale(1.2);
+}
+
+/* Blob SVG Animation */
+@keyframes blobMorph {
+    0%, 100% {
+        d: path("M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,88.5,-0.9C87,14.6,81.4,29.2,73.1,42.8C64.8,56.4,53.8,69,39.8,76.8C25.8,84.6,8.8,87.6,-7.1,87.1C-23,86.6,-37.9,82.6,-51.4,74.6C-64.9,66.6,-77,54.6,-83.8,40.1C-90.6,25.6,-92.1,8.6,-89.4,-7.4C-86.7,-23.4,-79.8,-38.4,-69.8,-50.8C-59.8,-63.2,-46.7,-73,-32.4,-79.4C-18.1,-85.8,-2.6,-88.8,11.5,-87.3C25.6,-85.8,30.6,-83.6,44.7,-76.4Z");
+    }
+    50% {
+        d: path("M39.8,-65.5C51.9,-58.3,62.3,-47.6,68.5,-34.8C74.7,-22,76.7,-7.1,75.2,7.3C73.7,21.7,68.7,35.6,59.9,46.8C51.1,58,38.5,66.5,24.8,71.2C11.1,75.9,-3.7,76.8,-18.3,73.9C-32.9,71,-47.3,64.3,-58.1,53.5C-68.9,42.7,-76.1,27.8,-78.4,12.1C-80.7,-3.6,-78.1,-20.1,-70.8,-34.2C-63.5,-48.3,-51.5,-60,-37.8,-66.5C-24.1,-73,-12.1,-74.3,0.8,-75.5C13.7,-76.7,27.7,-72.7,39.8,-65.5Z");
+    }
+}
